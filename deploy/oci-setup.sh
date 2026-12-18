@@ -10,7 +10,7 @@ KEY=~/.ssh/team_support
 
 say() { printf '\n== %s\n' "$*"; }
 
-[ -f "$KEY" ] || ssh-keygen -q -t ed25519 -N "" -f "$KEY" -C team-support
+[ -f "$KEY" ] || ssh-keygen -q -t rsa -b 4096 -N "" -f "$KEY" -C team-support
 
 ID=$(oci compute instance list -c "$C" --display-name "$NAME" --lifecycle-state RUNNING --query 'data[0].id' --raw-output 2>/dev/null || true)
 if [ -z "$ID" ] || [ "$ID" = "null" ]; then
