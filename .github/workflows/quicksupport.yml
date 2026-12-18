@@ -1,0 +1,17 @@
+name: Team Support QuickSupport Build
+
+on:
+  # Customer app: receive-only, with a Request help button. Published to the "quicksupport" release.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-quicksupport-build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "quicksupport"
+      quicksupport: true

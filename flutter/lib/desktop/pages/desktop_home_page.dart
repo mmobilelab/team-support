@@ -75,6 +75,37 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         block: _block, mask: true, use: canBeBlocked, child: child);
   }
 
+  // Team Support QuickSupport: send the customer to MML's help form with their ID filled in.
+  static const String _tsRequestHelpUrl =
+      'https://www.simpleaccessms.com/team-support';
+
+  Widget buildRequestHelpButton(BuildContext context) {
+    return ChangeNotifierProvider.value(
+      value: gFFI.serverModel,
+      child: Consumer<ServerModel>(
+        builder: (context, model, child) {
+          final id = model.serverId.text.replaceAll(' ', '');
+          return Container(
+            margin: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFE64A19),
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+              ),
+              icon: const Icon(Icons.support_agent),
+              label: const Text('Request help',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              onPressed: () => launchUrl(Uri.parse(
+                  '$_tsRequestHelpUrl?ts_id=${Uri.encodeComponent(id)}#ts-help')),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   Widget buildLeftPane(BuildContext context) {
     final isIncomingOnly = bind.isIncomingOnly();
     final isOutgoingOnly = bind.isOutgoingOnly();
@@ -92,6 +123,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
       if (!isOutgoingOnly) buildPasswordBoard(context),
+      if (isIncomingOnly) buildRequestHelpButton(context),
       FutureBuilder<Widget>(
         future: Future.value(
             Obx(() => buildHelpCards(stateGlobal.updateUrl.value))),

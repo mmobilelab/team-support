@@ -12,6 +12,10 @@ on:
       publish-update-metadata:
         type: boolean
         default: false
+      quicksupport:
+        description: "Team Support QuickSupport: receive-only customer app with a Request help button"
+        type: boolean
+        default: false
 
 # NOTE: F-Droid builder script 'flutter/build_fdroid.sh' reads environment
 # variables from this workflow!
@@ -27,6 +31,7 @@ env:
   TS_RENDEZVOUS_SERVER: "ts.simpleaccessms.com"
   TS_RS_PUB_KEY: "QF9DdOoB47vE5vZmj+hDaSJap1PKOjDTOuDxFxwBR6Y="
   TS_API_SERVER: "https://ts.simpleaccessms.com"
+  TS_QUICKSUPPORT: "${{ inputs.quicksupport && '1' || '' }}"
   SCITER_RUST_VERSION: "1.75" # https://github.com/rustdesk/rustdesk/discussions/7503, also 1.78 has ABI change which causes our sciter version not working, https://blog.rust-lang.org/2024/03/30/i128-layout-update.html
   RUST_VERSION: "1.75" # sciter failed on m1 with 1.78 because of https://blog.rust-lang.org/2024/03/30/i128-layout-update.html
   MAC_RUST_VERSION: "1.81" # 1.81 is requred for macos, because of https://github.com/yury/cidre requires 1.81

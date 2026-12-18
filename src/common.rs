@@ -2544,6 +2544,13 @@ pub fn load_custom_client() {
 /// Team Support (M Mobile Lab) branding: app name, and MML's own ID/relay server and key,
 /// baked in at build time from TS_* environment variables. A signed custom.txt still wins.
 fn apply_team_support_branding() {
+    // QuickSupport build: customers can only receive help (no outgoing connections).
+    if option_env!("TS_QUICKSUPPORT") == Some("1") {
+        config::HARD_SETTINGS
+            .write()
+            .unwrap()
+            .insert("conn-type".to_owned(), "incoming".to_owned());
+    }
     *config::APP_NAME.write().unwrap() = option_env!("TS_APP_NAME")
         .unwrap_or("TeamSupport")
         .to_owned();
