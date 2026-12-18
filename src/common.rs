@@ -2565,6 +2565,11 @@ fn apply_team_support_branding() {
     // MML's Odoo console (devices, connection log, technician logins) via the server's /api proxy.
     if let Some(api) = option_env!("TS_API_SERVER").filter(|api| !api.is_empty()) {
         settings.insert("api-server".to_owned(), api.to_owned());
+        // Idle devices check in every 5 minutes (not every 15 s) to keep the load on Odoo low.
+        settings.insert(
+            keys::OPTION_API_IDLE_HEARTBEAT_INTERVAL_SECONDS.to_owned(),
+            "300".to_owned(),
+        );
     }
 }
 
