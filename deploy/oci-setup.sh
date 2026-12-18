@@ -59,7 +59,7 @@ IP=$(oci compute instance list-vnics --instance-id "$ID" --query 'data[0]."publi
 say "Waiting for RustDesk to start on $IP (about 3 minutes)"
 PUB=""
 for i in $(seq 1 40); do
-  PUB=$(ssh -q -o StrictHostKeyChecking=accept-new -o ConnectTimeout=5 -i "$KEY" "ubuntu@$IP" \
+  PUB=$(ssh -n -q -o StrictHostKeyChecking=accept-new -o ConnectTimeout=5 -i "$KEY" "ubuntu@$IP" \
         'sudo cat /opt/team-support/data/id_ed25519.pub 2>/dev/null' 2>/dev/null || true)
   [ -n "$PUB" ] && break
   sleep 10
