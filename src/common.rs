@@ -1010,6 +1010,9 @@ pub fn get_sysinfo() -> serde_json::Value {
         if !username.is_empty() && (!cfg!(windows) || username != "SYSTEM") {
             out["username"] = json!(username);
         }
+        // Team Support: let the Odoo console show unattended access (permanent password set).
+        out["ts_unattended"] = json!(Config::has_permanent_password());
+        out["ts_approve_mode"] = json!(Config::get_option("approve-mode"));
     }
     out
 }
@@ -2559,6 +2562,10 @@ fn apply_team_support_branding() {
         server.to_owned(),
     );
     settings.insert(keys::OPTION_KEY.to_owned(), key.to_owned());
+    // MML's Odoo console (devices, connection log, technician logins) via the server's /api proxy.
+    if let Some(api) = option_env!("TS_API_SERVER").filter(|api| !api.is_empty()) {
+        settings.insert("api-server".to_owned(), api.to_owned());
+    }
 }
 
 fn read_custom_client_advanced_settings(
