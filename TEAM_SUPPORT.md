@@ -1,0 +1,29 @@
+# Team Support
+
+Team Support is M Mobile Lab Limited's remote support app. It is a modified
+version of [RustDesk](https://github.com/rustdesk/rustdesk), licensed under the
+GNU Affero General Public License v3.0 (see `LICENCE`). The full source of this
+modified version is published in this repository, as the licence requires.
+
+## Changes from RustDesk
+
+| Change | Where |
+| --- | --- |
+| App name `TeamSupport` (links open as `teamsupport://<ID>`) | `apply_team_support_branding()` in `src/common.rs` |
+| MML's ID/relay server and public key, fixed at build time | same function; values from the `TS_RENDEZVOUS_SERVER` and `TS_RS_PUB_KEY` repository secrets, passed in by `.github/workflows/flutter-build.yml` |
+| Team Support icons (MML navy `#1A237E`, blue `#1E76BC`, orange `#E64A19`) | `res/`, `flutter/assets/icon.svg`, `flutter/windows/runner/resources/`, `flutter/android/.../mipmap-*`, iOS/macOS `AppIcon.appiconset` |
+
+## Building
+
+1. Settings → Secrets and variables → Actions → add `TS_RENDEZVOUS_SERVER`
+   (e.g. `ts.simpleaccessms.com`) and `TS_RS_PUB_KEY` (contents of the server's
+   `id_ed25519.pub`). Without both, the app falls back to RustDesk's public servers.
+2. Actions → **Flutter Nightly Build** → Run workflow.
+3. Download the installers from the run's artifacts.
+
+## Keeping up to date
+
+Use **Sync fork** on GitHub, then run the build again. The branding is a small,
+additive change, so upstream updates normally merge cleanly.
+
+Support: support@mobile-lab.org · https://www.simpleaccessms.com/team-support

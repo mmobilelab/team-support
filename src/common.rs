@@ -2516,6 +2516,7 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    apply_team_support_branding();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2535,6 +2536,29 @@ pub fn load_custom_client() {
         };
         read_custom_client(&data.trim());
     }
+}
+
+/// Team Support (M Mobile Lab) branding: app name, and MML's own ID/relay server and key,
+/// baked in at build time from TS_* environment variables. A signed custom.txt still wins.
+fn apply_team_support_branding() {
+    *config::APP_NAME.write().unwrap() = option_env!("TS_APP_NAME")
+        .unwrap_or("TeamSupport")
+        .to_owned();
+    let (Some(server), Some(key)) = (
+        option_env!("TS_RENDEZVOUS_SERVER"),
+        option_env!("TS_RS_PUB_KEY"),
+    ) else {
+        return;
+    };
+    if server.is_empty() || key.is_empty() {
+        return;
+    }
+    let mut settings = config::OVERWRITE_SETTINGS.write().unwrap();
+    settings.insert(
+        keys::OPTION_CUSTOM_RENDEZVOUS_SERVER.to_owned(),
+        server.to_owned(),
+    );
+    settings.insert(keys::OPTION_KEY.to_owned(), key.to_owned());
 }
 
 fn read_custom_client_advanced_settings(
