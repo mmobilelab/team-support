@@ -264,9 +264,10 @@ webrtc-util = { git = "https://github.com/rustdesk-org/webrtc", rev = "e4e17990e
 webrtc-sctp = { git = "https://github.com/rustdesk-org/webrtc", rev = "e4e17990ea8342192d7164d3a8cadc48ef083d5b" }
 
 [package.metadata.winres]
-LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved."
-ProductName = "RustDesk"
-FileDescription = "RustDesk Remote Desktop"
+LegalCopyright = "© 2026 M Mobile Lab Limited. Based on RustDesk (AGPL-3.0)."
+CompanyName = "M Mobile Lab Limited"
+ProductName = "Team Support"
+FileDescription = "Team Support - Remote help from M Mobile Lab"
 OriginalFilename = "rustdesk.exe"
 
 [target.'cfg(target_os="windows")'.build-dependencies]
