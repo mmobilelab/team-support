@@ -23,8 +23,9 @@ on:
 env:
   # Team Support (M Mobile Lab): baked into the app by apply_team_support_branding() in src/common.rs
   TS_APP_NAME: "TeamSupport"
-  TS_RENDEZVOUS_SERVER: "${{ secrets.TS_RENDEZVOUS_SERVER }}"
-  TS_RS_PUB_KEY: "${{ secrets.TS_RS_PUB_KEY }}"
+  # Public values (every client carries them). Switch the server to ts.simpleaccessms.com once its DNS record exists.
+  TS_RENDEZVOUS_SERVER: "157.151.231.235"
+  TS_RS_PUB_KEY: "QF9DdOoB47vE5vZmj+hDaSJap1PKOjDTOuDxFxwBR6Y="
   SCITER_RUST_VERSION: "1.75" # https://github.com/rustdesk/rustdesk/discussions/7503, also 1.78 has ABI change which causes our sciter version not working, https://blog.rust-lang.org/2024/03/30/i128-layout-update.html
   RUST_VERSION: "1.75" # sciter failed on m1 with 1.78 because of https://blog.rust-lang.org/2024/03/30/i128-layout-update.html
   MAC_RUST_VERSION: "1.81" # 1.81 is requred for macos, because of https://github.com/yury/cidre requires 1.81

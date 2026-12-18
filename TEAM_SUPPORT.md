@@ -15,9 +15,10 @@ modified version is published in this repository, as the licence requires.
 
 ## Building
 
-1. Settings → Secrets and variables → Actions → add `TS_RENDEZVOUS_SERVER`
-   (e.g. `ts.simpleaccessms.com`) and `TS_RS_PUB_KEY` (contents of the server's
-   `id_ed25519.pub`). Without both, the app falls back to RustDesk's public servers.
+1. The server address and public key are set in the `env` block of
+   `.github/workflows/flutter-build.yml` (`TS_RENDEZVOUS_SERVER`, `TS_RS_PUB_KEY`).
+   They are public values: every client carries them. The server is MML's Oracle
+   Always Free VM, created with `deploy/oci-setup.sh`.
 2. Actions → **Flutter Nightly Build** → Run workflow.
 3. Download the installers from the run's artifacts.
 
